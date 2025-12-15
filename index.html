@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PG Chris Mom - Chris Child Game 2025</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; background: linear-gradient(to bottom, #f0f8ff, #e6f3ff); color: #333; }
+        h1 { color: #dc143c; text-align: center; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+        h2 { color: #228b22; border-bottom: 2px solid #32cd32; padding-bottom: 5px; }
+        .game-info, .tasks, .comment-form { background: rgba(255,255,255,0.9); padding: 20px; border-radius: 15px; margin-bottom: 25px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .task-item { background: #e6ffe6; padding: 12px; margin: 10px 0; border-left: 5px solid #32cd32; border-radius: 5px; }
+        .comment-input { width: 100%; height: 80px; padding: 10px; border: 2px solid #32cd32; border-radius: 8px; font-size: 14px; resize: vertical; }
+        button { background: #dc143c; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #b22222; }
+        .comment-list { max-height: 400px; overflow-y: auto; }
+        footer { text-align: center; margin-top: 30px; padding: 20px; background: rgba(220,20,60,0.1); border-radius: 10px; color: #666; }
+        @media (max-width: 600px) { body { margin: 10px; } }
+    </style>
+</head>
+<body>
+    <h1>🎄 PG Chris Mom - Chris Child Game 2025 🎄</h1>
+    
+    <div class="game-info">
+        <h2>Game Rules</h2>
+        <p>Secret Christmas game! Each Chris Child completes anonymous tasks posted by their secret Chris Mom. Post fun challenges below—no names, keep it secret!</p>
+        <ul>
+            <li>✅ <strong>Anonymous comments only</strong> - No sign-in required</li>
+            <li>✅ Post daily tasks for your secret Child</li>
+            <li>✅ Children guess their Mom from task patterns</li>
+            <li>🎁 Reveal + gift exchange on Christmas Eve</li>
+        </ul>
+    </div>
+    
+    <div class="tasks">
+        <h2>📝 Latest Tasks from Moms</h2>
+        <div class="comment-list" id="tasksList">
+            <p style="color: #999; text-align: center;"><em>No tasks yet. Moms, post the first anonymous task! 👇</em></p>
+        </div>
+    </div>
+    
+    <div class="comment-form">
+        <h2>Post New Task (Anonymous)</h2>
+        <textarea id="commentInput" class="comment-input" placeholder="Dear Child, today you must... (sing 3 songs, wear socks on hands, tell 5 jokes to everyone...)"></textarea><br><br>
+        <button onclick="addTask()">🎅 Post Secret Task</button>
+        <p style="font-size: 12px; color: #666; margin-top: 10px;">Tasks save locally on this device. Share this page link with PG friends!</p>
+    </div>
+    
+    <footer>
+        <p>🔗 Share: <strong>YOUR_HTML_FILE_LINK</strong> | 🎄 PG Christmas Game 2025</p>
+    </footer>
+
+    <script>
+        const TASKS_KEY = 'pgChrisMomTasks';
+        
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+            const list = document.getElementById('tasksList');
+            if (tasks.length === 0) return;
+            
+            list.innerHTML = tasks.map((task, i) => 
+                `<div class="task-item">
+                    <strong>Task ${i+1}:</strong> ${task.text}<br>
+                    <small style="color:#666;">Posted: ${task.time}</small>
+                </div>`
+            ).join('');
+        }
+        
+        function addTask() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+            if (!text) {
+                alert('Please write a task first! 😊');
+                return;
+            }
+            
+            const tasks = JSON.parse(localStorage.getItem(TASKS_KEY) || '[]');
+            tasks.unshift({
+                text: text,
+                time: new Date().toLocaleString('en-IN', {timeZone: 'Asia/Kolkata'})
+            });
+            
+            localStorage.setItem(TASKS_KEY, JSON.stringify(tasks.slice(0, 50))); // Limit to 50
+            input.value = '';
+            loadTasks();
+        }
+        
+        // Enter key support
+        document.getElementById('commentInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.ctrlKey) addTask();
+        });
+        
+        // Load on start
+        loadTasks();
+    </script>
+</body>
+</html>
